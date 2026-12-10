@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ea-inflation-app-v4';
+const CACHE_NAME = 'ea-inflation-app-v6';
 
 // The "App Shell" — files to pre-cache for offline fallback
 const PRECACHE_ASSETS = [
@@ -8,6 +8,7 @@ const PRECACHE_ASSETS = [
     './weights.html',
     './ppi_domestic.html',
     './ppi_nondomestic.html',
+    './import_prices.html',
     './styles.css',
     './common.js',
     './index.js',
@@ -15,13 +16,17 @@ const PRECACHE_ASSETS = [
     './weights.js',
     './ppi_domestic.js',
     './ppi_nondomestic.js',
+    './import_prices.js',
     './manifest.json',
     './assets/maps/geo.csv',
     './assets/maps/coicop18.csv',
     './assets/maps/unit.csv',
     './assets/maps/nace_r2.csv',
     './assets/maps/geo_ppi.csv',
-    './assets/maps/unit_ppi.csv'
+    './assets/maps/unit_ppi.csv',
+    './assets/maps/cpa21.csv',
+    './assets/maps/geo_import_prices.csv',
+    './assets/maps/unit_import_prices.csv'
 ];
 
 // 1. Install Event: Pre-cache the App Shell for offline fallback

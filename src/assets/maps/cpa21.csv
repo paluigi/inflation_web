@@ -1,0 +1,306 @@
+"concept","code","name","level","parent"
+"cpa2_1","CPA_B-E36","Mining and quarrying; manufactured products; electricity, gas, steam and air conditioning; natural water; water treatment and supply services",0,NA
+"cpa2_1","CPA_B-D","Mining and quarrying; manufactured products; electricity, gas, steam and air conditioning",0,NA
+"cpa2_1","CPA_B-D_X_FOOD","Mining and quarrying; manufactured products; electricity, gas, steam and air conditioning (except food, beverages and tobacco)",0,NA
+"cpa2_1","CPA_B_C","Mining and quarrying; manufactured products",0,NA
+"cpa2_1","CPA_B_C_X_MIG_NRG","Mining and quarrying; manufactured products (except MIG energy)",0,NA
+"cpa2_1","CPA_B_C_X_FD_MIG_NRG","Mining and quarrying; manufactured products (except MIG energy and food, beverages and tobacco)",0,NA
+"cpa2_1","CPA_MIG_ING","MIG - intermediate goods",0,NA
+"cpa2_1","CPA_MIG_NRG_X_E","MIG - energy (except section E)",0,NA
+"cpa2_1","CPA_MIG_NRG_X_D_E","MIG - energy (except sections D and E)",0,NA
+"cpa2_1","CPA_MIG_CAG","MIG - capital goods",0,NA
+"cpa2_1","CPA_MIG_COG","MIG - consumer goods",0,NA
+"cpa2_1","CPA_MIG_COG_X_FOOD","MIG - consumer goods (except food, beverages and tobacco)",0,NA
+"cpa2_1","CPA_MIG_DCOG","MIG - durable consumer goods",0,NA
+"cpa2_1","CPA_MIG_NDCOG","MIG - non-durable consumer goods",0,NA
+"cpa2_1","CPA_B","Mining and quarrying",0,NA
+"cpa2_1","CPA_B05","Coal and lignite",0,NA
+"cpa2_1","CPA_B051","Hard coal",0,NA
+"cpa2_1","CPA_B06","Crude petroleum and natural gas",0,NA
+"cpa2_1","CPA_B061","Crude petroleum",0,NA
+"cpa2_1","CPA_B062","Natural gas, liquefied or in gaseous state",0,NA
+"cpa2_1","CPA_B07","Metal ores",0,NA
+"cpa2_1","CPA_B071","Iron ores",0,NA
+"cpa2_1","CPA_B072","Non-ferrous metal ores",0,NA
+"cpa2_1","CPA_B08","Other mining and quarrying products",0,NA
+"cpa2_1","CPA_B081","Stone, sand and clay",0,NA
+"cpa2_1","CPA_B089","Mining and quarrying products n.e.c.",0,NA
+"cpa2_1","CPA_B0891","Chemical and fertiliser minerals",0,NA
+"cpa2_1","CPA_B0892","Peat",0,NA
+"cpa2_1","CPA_B0893","Salt and pure sodium chloride; sea water",0,NA
+"cpa2_1","CPA_B0899","Other mining and quarrying products n.e.c.",0,NA
+"cpa2_1","CPA_C","Manufactured products",0,NA
+"cpa2_1","CPA_C10-12","Food products; beverages; tobacco products",0,NA
+"cpa2_1","CPA_C10_11","Food products; beverages",0,NA
+"cpa2_1","CPA_C10","Food products",0,NA
+"cpa2_1","CPA_C101","Preserved meat and meat products",0,NA
+"cpa2_1","CPA_C1011","Processed and preserved meat",0,NA
+"cpa2_1","CPA_C1012","Processed and preserved poultry meat",0,NA
+"cpa2_1","CPA_C1013","Meat and poultry meat products",0,NA
+"cpa2_1","CPA_C102","Processed and preserved fish, crustaceans and molluscs",0,NA
+"cpa2_1","CPA_C103","Processed and preserved fruit and vegetables",0,NA
+"cpa2_1","CPA_C1031","Processed and preserved potatoes",0,NA
+"cpa2_1","CPA_C1032","Fruit and vegetable juices",0,NA
+"cpa2_1","CPA_C1039","Other processed and preserved fruit and vegetables",0,NA
+"cpa2_1","CPA_C104","Vegetable and animal oils and fats",0,NA
+"cpa2_1","CPA_C1041","Oils and fats",0,NA
+"cpa2_1","CPA_C1042","Margarine and similar edible fats",0,NA
+"cpa2_1","CPA_C105","Dairy products",0,NA
+"cpa2_1","CPA_C1051","Dairy and cheese products",0,NA
+"cpa2_1","CPA_C1052","Ice cream",0,NA
+"cpa2_1","CPA_C106","Grain mill products, starches and starch products",0,NA
+"cpa2_1","CPA_C1061","Grain mill products",0,NA
+"cpa2_1","CPA_C1062","Starches and starch products",0,NA
+"cpa2_1","CPA_C107","Bakery and farinaceous products",0,NA
+"cpa2_1","CPA_C1071","Bread; fresh pastry goods and cakes",0,NA
+"cpa2_1","CPA_C1072","Rusks and biscuits; preserved pastry goods and cakes",0,NA
+"cpa2_1","CPA_C1073","Macaroni, noodles, couscous and similar farinaceous products",0,NA
+"cpa2_1","CPA_C108","Other food products",0,NA
+"cpa2_1","CPA_C1081","Sugar",0,NA
+"cpa2_1","CPA_C1082","Cocoa, chocolate and sugar confectionery",0,NA
+"cpa2_1","CPA_C1083","Processed tea and coffee",0,NA
+"cpa2_1","CPA_C1084","Condiments and seasonings",0,NA
+"cpa2_1","CPA_C1085","Prepared meals and dishes",0,NA
+"cpa2_1","CPA_C1086","Homogenised food preparations and dietetic food",0,NA
+"cpa2_1","CPA_C1089","Other food products n.e.c.",0,NA
+"cpa2_1","CPA_C109","Prepared animal feeds",0,NA
+"cpa2_1","CPA_C1091","Prepared feeds for farm animals",0,NA
+"cpa2_1","CPA_C1092","Prepared pet foods",0,NA
+"cpa2_1","CPA_C11","Beverages",0,NA
+"cpa2_1","CPA_C110","Beverages",0,NA
+"cpa2_1","CPA_C1101","Distilled alcoholic beverages",0,NA
+"cpa2_1","CPA_C1102","Wine from grape",0,NA
+"cpa2_1","CPA_C1105","Beer",0,NA
+"cpa2_1","CPA_C1106","Malt",0,NA
+"cpa2_1","CPA_C1107","Soft drinks; mineral waters and other bottled waters",0,NA
+"cpa2_1","CPA_C12","Tobacco products",0,NA
+"cpa2_1","CPA_C13-15","Textiles; wearing apparel; leather and related products",0,NA
+"cpa2_1","CPA_C13_14","Textiles; wearing apparel",0,NA
+"cpa2_1","CPA_C13","Textiles",0,NA
+"cpa2_1","CPA_C131","Textile yarn and thread",0,NA
+"cpa2_1","CPA_C132","Woven textiles",0,NA
+"cpa2_1","CPA_C139","Other textiles",0,NA
+"cpa2_1","CPA_C1391","Knitted and crocheted fabrics",0,NA
+"cpa2_1","CPA_C1392","Made-up textile articles, except apparel",0,NA
+"cpa2_1","CPA_C1393","Carpets and rugs",0,NA
+"cpa2_1","CPA_C1395","Non-wovens and articles made from non-wovens, except apparel",0,NA
+"cpa2_1","CPA_C1396","Other technical and industrial textiles",0,NA
+"cpa2_1","CPA_C14","Wearing apparel",0,NA
+"cpa2_1","CPA_C141","Wearing apparel, except fur apparel",0,NA
+"cpa2_1","CPA_C1412","Workwear",0,NA
+"cpa2_1","CPA_C1413","Other outerwear",0,NA
+"cpa2_1","CPA_C1414","Underwear",0,NA
+"cpa2_1","CPA_C1419","Other wearing apparel and accessories",0,NA
+"cpa2_1","CPA_C143","Knitted and crocheted apparel",0,NA
+"cpa2_1","CPA_C1431","Knitted and crocheted hosiery",0,NA
+"cpa2_1","CPA_C1439","Other knitted and crocheted apparel",0,NA
+"cpa2_1","CPA_C15","Leather and related products",0,NA
+"cpa2_1","CPA_C151","Tanned and dressed leather; luggage, handbags, saddlery and harness; dressed and dyed fur",0,NA
+"cpa2_1","CPA_C1511","Tanned and dressed leather; dressed and dyed fur",0,NA
+"cpa2_1","CPA_C1512","Luggage, handbags and the like, saddlery and harness",0,NA
+"cpa2_1","CPA_C152","Footwear",0,NA
+"cpa2_1","CPA_C16","Wood and products of wood and cork, except furniture; articles of straw and plaiting materials",0,NA
+"cpa2_1","CPA_C161","Wood, sawn and planed",0,NA
+"cpa2_1","CPA_C162","Products of wood, cork, straw and plaiting materials",0,NA
+"cpa2_1","CPA_C1621","Veneer sheets and wood-based panels",0,NA
+"cpa2_1","CPA_C1622","Assembled parquet floors",0,NA
+"cpa2_1","CPA_C1623","Other builders' carpentry and joinery",0,NA
+"cpa2_1","CPA_C1624","Wooden containers",0,NA
+"cpa2_1","CPA_C1629","Other products of wood; articles of cork, straw and plaiting materials",0,NA
+"cpa2_1","CPA_C17_18","Paper, printing and reproduction",0,NA
+"cpa2_1","CPA_C17","Paper and paper products",0,NA
+"cpa2_1","CPA_C171","Pulp, paper and paperboard",0,NA
+"cpa2_1","CPA_C1711","Pulp",0,NA
+"cpa2_1","CPA_C1712","Paper and paperboard",0,NA
+"cpa2_1","CPA_C172","Articles of paper and paperboard",0,NA
+"cpa2_1","CPA_C1721","Corrugated paper and paperboard and containers of paper and paperboard",0,NA
+"cpa2_1","CPA_C1722","Household and sanitary goods and toilet requisites",0,NA
+"cpa2_1","CPA_C1723","Paper stationery",0,NA
+"cpa2_1","CPA_C1729","Other articles of paper and paperboard",0,NA
+"cpa2_1","CPA_C18","Printing and reproduction services of recorded media",0,NA
+"cpa2_1","CPA_C19","Coke and refined petroleum products",0,NA
+"cpa2_1","CPA_C191","Coke oven products",0,NA
+"cpa2_1","CPA_C192","Refined petroleum products",0,NA
+"cpa2_1","CPA_C20_21","Chemicals and chemical products; basic pharmaceutical products and pharmaceutical preparations",0,NA
+"cpa2_1","CPA_C20","Chemicals and chemical products",0,NA
+"cpa2_1","CPA_C201","Basic chemicals, fertilisers and nitrogen compounds, plastics and synthetic rubber in primary forms",0,NA
+"cpa2_1","CPA_C2011","Industrial gases",0,NA
+"cpa2_1","CPA_C2012","Dyes and pigments",0,NA
+"cpa2_1","CPA_C2013","Other inorganic basic chemicals",0,NA
+"cpa2_1","CPA_C2014","Other organic basic chemicals",0,NA
+"cpa2_1","CPA_C2015","Fertilisers and nitrogen compounds",0,NA
+"cpa2_1","CPA_C2016","Plastics in primary forms",0,NA
+"cpa2_1","CPA_C2017","Synthetic rubber in primary forms",0,NA
+"cpa2_1","CPA_C202","Pesticides and other agrochemical products",0,NA
+"cpa2_1","CPA_C203","Paints, varnishes and similar coatings, printing ink and mastics",0,NA
+"cpa2_1","CPA_C204","Soap and detergents, cleaning and polishing preparations, perfumes and toilet preparations",0,NA
+"cpa2_1","CPA_C2041","Soap and detergents, cleaning and polishing preparations",0,NA
+"cpa2_1","CPA_C2042","Perfumes and toilet preparations",0,NA
+"cpa2_1","CPA_C205","Other chemical products",0,NA
+"cpa2_1","CPA_C2051","Explosives",0,NA
+"cpa2_1","CPA_C2052","Glues",0,NA
+"cpa2_1","CPA_C2053","Essential oils",0,NA
+"cpa2_1","CPA_C2059","Other chemical products n.e.c.",0,NA
+"cpa2_1","CPA_C206","Man-made fibres",0,NA
+"cpa2_1","CPA_C21","Basic pharmaceutical products and pharmaceutical preparations",0,NA
+"cpa2_1","CPA_C211","Basic pharmaceutical products",0,NA
+"cpa2_1","CPA_C212","Pharmaceutical preparations",0,NA
+"cpa2_1","CPA_C22_23","Rubber and plastic products; other non-metallic mineral products",0,NA
+"cpa2_1","CPA_C22","Rubber and plastic products",0,NA
+"cpa2_1","CPA_C221","Rubber products",0,NA
+"cpa2_1","CPA_C2211","Rubber tyres and tubes; retreading and rebuilding of rubber tyres",0,NA
+"cpa2_1","CPA_C2219","Other rubber products",0,NA
+"cpa2_1","CPA_C222","Plastic products",0,NA
+"cpa2_1","CPA_C2221","Plastic plates, sheets, tubes and profiles",0,NA
+"cpa2_1","CPA_C2222","Plastic packing goods",0,NA
+"cpa2_1","CPA_C2223","Builders' ware of plastic",0,NA
+"cpa2_1","CPA_C2229","Other plastic products",0,NA
+"cpa2_1","CPA_C23","Other non-metallic mineral products",0,NA
+"cpa2_1","CPA_C231","Glass and glass products",0,NA
+"cpa2_1","CPA_C2311","Flat glass",0,NA
+"cpa2_1","CPA_C2312","Shaped and processed flat glass",0,NA
+"cpa2_1","CPA_C2313","Hollow glass",0,NA
+"cpa2_1","CPA_C2314","Glass fibres",0,NA
+"cpa2_1","CPA_C2319","Other processed glass, including technical glassware",0,NA
+"cpa2_1","CPA_C232","Refractory products",0,NA
+"cpa2_1","CPA_C233","Clay building materials",0,NA
+"cpa2_1","CPA_C2331","Ceramic tiles and flags",0,NA
+"cpa2_1","CPA_C2332","Bricks, tiles and construction products, in baked clay",0,NA
+"cpa2_1","CPA_C234","Other porcelain and ceramic products",0,NA
+"cpa2_1","CPA_C2341","Ceramic household and ornamental articles",0,NA
+"cpa2_1","CPA_C2342","Ceramic sanitary fixtures",0,NA
+"cpa2_1","CPA_C2344","Other technical ceramic products",0,NA
+"cpa2_1","CPA_C235","Cement, lime and plaster",0,NA
+"cpa2_1","CPA_C2351","Cement",0,NA
+"cpa2_1","CPA_C2352","Lime and plaster",0,NA
+"cpa2_1","CPA_C236","Articles of concrete, cement and plaster",0,NA
+"cpa2_1","CPA_C2361","Concrete products for construction purposes",0,NA
+"cpa2_1","CPA_C2365","Fibre cement",0,NA
+"cpa2_1","CPA_C2369","Other articles of concrete, plaster and cement",0,NA
+"cpa2_1","CPA_C237","Cut, shaped and finished stone",0,NA
+"cpa2_1","CPA_C239","Other non-metallic mineral products",0,NA
+"cpa2_1","CPA_C2391","Abrasive products",0,NA
+"cpa2_1","CPA_C2399","Other non-metallic mineral products n.e.c.",0,NA
+"cpa2_1","CPA_C24_25","Basic metals and fabricated metal products, except machinery and equipment",0,NA
+"cpa2_1","CPA_C24","Basic metals",0,NA
+"cpa2_1","CPA_C241","Basic iron and steel and ferro-alloys",0,NA
+"cpa2_1","CPA_C242","Tubes, pipes, hollow profiles and related fittings, of steel",0,NA
+"cpa2_1","CPA_C243","Other products of the first processing of steel",0,NA
+"cpa2_1","CPA_C2431","Cold drawn bars",0,NA
+"cpa2_1","CPA_C2432","Cold rolled narrow strip",0,NA
+"cpa2_1","CPA_C2433","Cold formed or folded products",0,NA
+"cpa2_1","CPA_C2434","Cold drawn wire",0,NA
+"cpa2_1","CPA_C244","Basic precious and other non-ferrous metals",0,NA
+"cpa2_1","CPA_C2441","Precious metals",0,NA
+"cpa2_1","CPA_C2442","Aluminium",0,NA
+"cpa2_1","CPA_C2443","Lead, zinc and tin",0,NA
+"cpa2_1","CPA_C2444","Copper",0,NA
+"cpa2_1","CPA_C2445","Other non-ferrous metal",0,NA
+"cpa2_1","CPA_C245","Casting services of metals",0,NA
+"cpa2_1","CPA_C2451","Casting services of iron",0,NA
+"cpa2_1","CPA_C25","Fabricated metal products, except machinery and equipment",0,NA
+"cpa2_1","CPA_C251","Structural metal products",0,NA
+"cpa2_1","CPA_C2511","Metal structures and parts of structures",0,NA
+"cpa2_1","CPA_C2512","Doors and windows of metal",0,NA
+"cpa2_1","CPA_C252","Tanks, reservoirs and containers of metal",0,NA
+"cpa2_1","CPA_C2521","Central heating radiators and boilers",0,NA
+"cpa2_1","CPA_C2529","Other tanks, reservoirs and containers of metal",0,NA
+"cpa2_1","CPA_C254","Weapons and ammunition",0,NA
+"cpa2_1","CPA_C257","Cutlery, tools and general hardware",0,NA
+"cpa2_1","CPA_C2571","Cutlery",0,NA
+"cpa2_1","CPA_C2572","Locks and hinges",0,NA
+"cpa2_1","CPA_C2573","Tools",0,NA
+"cpa2_1","CPA_C259","Other fabricated metal products",0,NA
+"cpa2_1","CPA_C2591","Steel drums and similar containers",0,NA
+"cpa2_1","CPA_C2592","Light metal packaging",0,NA
+"cpa2_1","CPA_C2593","Wire products, chain and springs",0,NA
+"cpa2_1","CPA_C2594","Fasteners and screw machine products",0,NA
+"cpa2_1","CPA_C2599","Other fabricated metal products n.e.c.",0,NA
+"cpa2_1","CPA_C26_27","Computer, electronic and optical products; electrical equipment",0,NA
+"cpa2_1","CPA_C26","Computer, electronic and optical products",0,NA
+"cpa2_1","CPA_C261","Electronic components and boards",0,NA
+"cpa2_1","CPA_C2611","Electronic components",0,NA
+"cpa2_1","CPA_C2612","Loaded electronic boards",0,NA
+"cpa2_1","CPA_C262","Computers and peripheral equipment",0,NA
+"cpa2_1","CPA_C263","Communication equipment",0,NA
+"cpa2_1","CPA_C264","Consumer electronics",0,NA
+"cpa2_1","CPA_C265","Measuring, testing and navigating equipment; watches and clocks",0,NA
+"cpa2_1","CPA_C2651","Measuring, testing and navigating equipment",0,NA
+"cpa2_1","CPA_C2652","Watches and clocks",0,NA
+"cpa2_1","CPA_C266","Irradiation, electromedical and electrotherapeutic equipment",0,NA
+"cpa2_1","CPA_C267","Optical instruments and photographic equipment",0,NA
+"cpa2_1","CPA_C268","Magnetic and optical media",0,NA
+"cpa2_1","CPA_C27","Electrical equipment",0,NA
+"cpa2_1","CPA_C271","Electric motors, generators, transformers and electricity distribution and control apparatus",0,NA
+"cpa2_1","CPA_C2711","Electric motors, generators and transformers",0,NA
+"cpa2_1","CPA_C2712","Electricity distribution and control apparatus",0,NA
+"cpa2_1","CPA_C272","Batteries and accumulators",0,NA
+"cpa2_1","CPA_C273","Wiring and wiring devices",0,NA
+"cpa2_1","CPA_C2731","Fibre optic cables",0,NA
+"cpa2_1","CPA_C2732","Other electronic and electric wires and cables",0,NA
+"cpa2_1","CPA_C2733","Wiring devices",0,NA
+"cpa2_1","CPA_C274","Electric lighting equipment",0,NA
+"cpa2_1","CPA_C275","Domestic appliances",0,NA
+"cpa2_1","CPA_C2751","Electric domestic appliances",0,NA
+"cpa2_1","CPA_C2752","Non-electric domestic appliances",0,NA
+"cpa2_1","CPA_C279","Other electrical equipment",0,NA
+"cpa2_1","CPA_C28","Machinery and equipment n.e.c.",0,NA
+"cpa2_1","CPA_C281","General-purpose machinery",0,NA
+"cpa2_1","CPA_C2811","Engines and turbines, except aircraft, vehicle and cycle engines",0,NA
+"cpa2_1","CPA_C2812","Fluid power equipment",0,NA
+"cpa2_1","CPA_C2813","Other pumps and compressors",0,NA
+"cpa2_1","CPA_C2814","Other taps and valves",0,NA
+"cpa2_1","CPA_C2815","Bearings, gears, gearing and driving elements",0,NA
+"cpa2_1","CPA_C282","Other general-purpose machinery",0,NA
+"cpa2_1","CPA_C2821","Ovens, furnaces and furnace burners",0,NA
+"cpa2_1","CPA_C2822","Lifting and handling equipment",0,NA
+"cpa2_1","CPA_C2823","Office machinery and equipment (except computers and peripheral equipment)",0,NA
+"cpa2_1","CPA_C2824","Power-driven hand tools",0,NA
+"cpa2_1","CPA_C2825","Non-domestic cooling and ventilation equipment",0,NA
+"cpa2_1","CPA_C2829","Other general-purpose machinery n.e.c.",0,NA
+"cpa2_1","CPA_C283","Agricultural and forestry machinery",0,NA
+"cpa2_1","CPA_C284","Metal forming machinery and machine tools",0,NA
+"cpa2_1","CPA_C2841","Metal forming machinery",0,NA
+"cpa2_1","CPA_C2849","Other machine tools",0,NA
+"cpa2_1","CPA_C289","Other special-purpose machinery",0,NA
+"cpa2_1","CPA_C2891","Machinery for metallurgy",0,NA
+"cpa2_1","CPA_C2892","Machinery for mining, quarrying and construction",0,NA
+"cpa2_1","CPA_C2893","Machinery for food, beverage and tobacco processing",0,NA
+"cpa2_1","CPA_C2894","Machinery for textile, apparel and leather production",0,NA
+"cpa2_1","CPA_C2895","Machinery for paper and paperboard production",0,NA
+"cpa2_1","CPA_C2896","Plastics and rubber machinery",0,NA
+"cpa2_1","CPA_C2899","Other special-purpose machinery n.e.c.",0,NA
+"cpa2_1","CPA_C29_30","Motor vehicles, trailers and semi-trailers; other transport equipment",0,NA
+"cpa2_1","CPA_C29","Motor vehicles, trailers and semi-trailers",0,NA
+"cpa2_1","CPA_C291","Motor vehicles",0,NA
+"cpa2_1","CPA_C292","Bodies (coachwork) for motor vehicles; trailers and semi-trailers",0,NA
+"cpa2_1","CPA_C293","Parts and accessories for motor vehicles",0,NA
+"cpa2_1","CPA_C2931","Electrical and electronic equipment for motor vehicles",0,NA
+"cpa2_1","CPA_C2932","Other parts and accessories for motor vehicles",0,NA
+"cpa2_1","CPA_C30","Other transport equipment",0,NA
+"cpa2_1","CPA_C301","Ships and boats",0,NA
+"cpa2_1","CPA_C3012","Pleasure and sporting boats",0,NA
+"cpa2_1","CPA_C302","Railway locomotives and rolling stock",0,NA
+"cpa2_1","CPA_C303","Air and spacecraft and related machinery",0,NA
+"cpa2_1","CPA_C309","Transport equipment n.e.c.",0,NA
+"cpa2_1","CPA_C3091","Motorcycles",0,NA
+"cpa2_1","CPA_C3092","Bicycles and invalid carriages",0,NA
+"cpa2_1","CPA_C31_32","Furniture; other manufactured goods",0,NA
+"cpa2_1","CPA_C31","Furniture",0,NA
+"cpa2_1","CPA_C310","Furniture",0,NA
+"cpa2_1","CPA_C3101","Office and shop furniture",0,NA
+"cpa2_1","CPA_C3103","Mattresses",0,NA
+"cpa2_1","CPA_C3109","Other furniture",0,NA
+"cpa2_1","CPA_C32","Other manufactured goods",0,NA
+"cpa2_1","CPA_C321","Jewellery, bijouterie and related articles",0,NA
+"cpa2_1","CPA_C3212","Jewellery and related articles",0,NA
+"cpa2_1","CPA_C3213","Imitation jewellery and related articles",0,NA
+"cpa2_1","CPA_C322","Musical instruments",0,NA
+"cpa2_1","CPA_C323","Sports goods",0,NA
+"cpa2_1","CPA_C324","Games and toys",0,NA
+"cpa2_1","CPA_C325","Medical and dental instruments and supplies",0,NA
+"cpa2_1","CPA_C329","Manufactured goods n.e.c.",0,NA
+"cpa2_1","CPA_D","Electricity, gas, steam and air conditioning",0,NA
+"cpa2_1","CPA_D35","Electricity, gas, steam and air conditioning",0,NA
+"cpa2_1","CPA_D351","Electricity, transmission and distribution services",0,NA
+"cpa2_1","CPA_D3511","Electricity",0,NA
