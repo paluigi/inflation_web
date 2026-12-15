@@ -1,5 +1,7 @@
 import sdmx
 import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
 import time
 from pathlib import Path
 from datetime import datetime
@@ -187,6 +189,32 @@ if all_data:
     combined_df = combined_df.drop_duplicates(keep="last")
     combined_df.to_parquet(output_file, index=False)
     print(f"\nSaved {output_file}")
+
+    # ------------------------------------------------------------------
+    # GEO-SORTED COPY FOR THE CONTRIBUTIONS PAGE
+    # ------------------------------------------------------------------
+    # The main parquet is written one COICOP item at a time, so every row
+    # group mixes all geographies and units: a query for a single country
+    # still has to scan most of the file. The contributions page always
+    # works on one geography, so it reads this second copy instead, sorted
+    # by geography and written as one row group per (geo, unit) block.
+    # DuckDB can then skip every other block.
+    # ------------------------------------------------------------------
+
+    geo_file = OUTPUT_DIR / "hicp_data_by_geo.parquet"
+    geo_df = combined_df.sort_values(["geo", "unit", coicop_col, "TIME_PERIOD"])
+    geo_table = pa.Table.from_pandas(geo_df, preserve_index=False)
+
+    with pq.ParquetWriter(geo_file, geo_table.schema) as writer:
+        for _, block in geo_df.groupby(["geo", "unit"], sort=True):
+            writer.write_table(
+                pa.Table.from_pandas(
+                    block, preserve_index=False, schema=geo_table.schema
+                ),
+                row_group_size=len(block),
+            )
+
+    print(f"Saved {geo_file}")
 else:
     print("No data to process.")
 

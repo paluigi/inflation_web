@@ -6,6 +6,7 @@ A web-based dashboard for exploring Euro Area inflation data from Eurostat:
 
 - **HICP**: Harmonized Index of Consumer Prices
 - **HICP Weights**: Item weights for HICP (annual)
+- **HICP Contributions**: Contributions of sub-components to an aggregate's year-on-year or month-on-month rate
 - **PPI**: Producer Price Index — total, domestic market and non-domestic market
 - **Import Prices**: Import price index — total, euro area and non-euro area imports, classified by CPA Rev. 2.1
 
@@ -32,7 +33,7 @@ Navigate to `http://localhost:8000` to use the dashboard.
 ### Prerequisites
 
 - Python 3.11+ with dependencies: `pip install sdmx pandas tenacity`
-- R with packages: `install.packages(c("hicp", "dplyr", "tidyr"))`
+- R with packages: `install.packages(c("hicp", "dplyr", "tidyr"))` (`hicp` 1.2.0 or later)
 
 ### Download Data Files
 
@@ -45,6 +46,7 @@ python hicp_download.py
 - Downloads HICP monthly data from Eurostat (PRC_HICP_MINR)
 - Output: `src/assets/data/hicp_data.parquet`
 - Last update: `src/assets/last_update.txt`
+- Also writes `src/assets/data/hicp_data_by_geo.parquet`: the same rows sorted by geography, with one row group per geography and unit. The contributions page reads this copy, so each query loads a single small block instead of scanning the whole file.
 
 **Flash-estimate release window (day 28–8):** When the script runs between the 28th of the current month and the 8th of the following month, only a limited set of indices is automatically downloaded — the headline total (COICOP level 1) and the main analytical aggregates (COICOP level 0, e.g. energy, food, services, core inflation measures). During this window Eurostat publishes only the HICP flash estimate, so the detailed sub-items (levels 2–6) are not yet updated and polling them is unnecessary. Outside this window all items are downloaded as normal.
 
@@ -111,12 +113,14 @@ Rscript metadata_download.R
 
 - Downloads COICOP, geography, and unit mappings for HICP
 - Outputs: `src/assets/maps/coicop18.csv`, `geo.csv`, `unit.csv`
+- Also writes `src/assets/maps/special_aggregates.csv`: the COICOP codes each special aggregate (energy, food, services, …) is made of, used by the contributions page. The definitions come from `special.agg()` in the `hicp` package; special aggregates without a published composition (administered prices) are reported and left out.
 
 ## Data Files
 
 | File | Description |
 |------|-------------|
 | `hicp_data.parquet` | HICP monthly inflation data |
+| `hicp_data_by_geo.parquet` | HICP monthly inflation data, sorted by geography (contributions page) |
 | `hicp_weights.parquet` | HICP annual weights |
 | `ppi_data.parquet` | Producer Price Index data — total industry |
 | `ppi_domestic_data.parquet` | Producer Price Index data — domestic market |
@@ -130,6 +134,7 @@ Rscript metadata_download.R
 | File | Description |
 |------|-------------|
 | `coicop18.csv` | COICOP classification codes |
+| `special_aggregates.csv` | COICOP composition of the HICP special aggregates |
 | `nace_r2.csv` | NACE Rev.2 classification codes |
 | `cpa21*.csv` | CPA Rev. 2.1 activity codes with data, one per import price indicator |
 | `geo.csv` / `geo_ppi.csv` / `geo_import_prices*.csv` | Geography codes (one import prices dictionary per indicator) |
@@ -145,6 +150,15 @@ Rscript metadata_download.R
 - The geography dictionaries follow the same rule. The total therefore lists 20 geographies instead of 27: BE, IE, CY, LU, MT, AT and PT publish no total import price index.
 - Two new dashboard pages (`import_prices_euro.html`, `import_prices_noneuro.html`) with the same multi-country and multi-CPA tabs as the total page.
 - The import prices pages moved from the "PPI ▾" dropdown to their own "Import Prices ▾" dropdown (total / euro area / non-euro area).
+
+### 2026-12-14 — HICP contributions page
+
+- New dashboard page `contributions.html`: pick a geography, an aggregate (the total, a special aggregate or any COICOP item), its sub-components and a rate (year-on-year `RCH_A` or month-on-month `RCH_M`), and get a stacked bar chart of the sub-components' contributions inside an outline bar of the aggregate's own rate, with a table and an Excel export. The table carries the aggregate's rate and the contribution of every sub-component.
+- Contributions are computed in the browser from the HICP indices and weights with the additive "Ribe" decomposition used by Eurostat (HICP Methodological Manual, section 8.6.3). When the sub-components carry the whole weight of the aggregate, their contributions are lined up with its published rate, so the stack always adds up to the outline. When they do not, the rest of the rate is shown as "Others".
+- The chart covers the months in which the aggregate's rate is published. After a flash release the rates are out before the index levels of the components, so the latest month shows the outline alone until the final release.
+- Sub-components can be picked at any depth. Whatever overlaps a selected one (ancestors, descendants, or a special aggregate sharing part of an item) is disabled, and so are codes without a published weight for the selected geography.
+- `metadata_download.R` now also writes `src/assets/maps/special_aggregates.csv`, generated with `special.agg()` from `hicp` 1.2.0.
+- `hicp_download.py` now also writes `src/assets/data/hicp_data_by_geo.parquet`, sorted by geography with one row group per geography and unit, which the page queries instead of `hicp_data.parquet`.
 
 ### 2026-12-10 — Import prices page
 
