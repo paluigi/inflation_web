@@ -97,3 +97,11 @@ th { background-color: rgba(0,0,0,0.05); }
 [data-theme="dark"] .ts-control { background-color: var(--card-bg); border-color: var(--border-color); color: var(--text-color); }
 [data-theme="dark"] .ts-dropdown { background-color: var(--card-bg); border-color: var(--border-color); color: var(--text-color); }
 [data-theme="dark"] .ts-dropdown .active { background-color: #2c3e50; color: white; }
+
+/* HICP contributions page */
+.button-row { display: flex; gap: 8px; }
+.button-row .action-btn { flex: 1; padding: 8px; font-size: 0.85rem; }
+.hint { font-size: 0.8rem; color: var(--text-muted); }
+.ts-dropdown .option-disabled { opacity: 0.55; }
+.ts-dropdown .option-note { float: right; margin-left: 10px; font-size: 0.75rem; color: var(--text-muted); }
+#subcomponents ~ .ts-wrapper .ts-control { max-height: 150px; overflow-y: auto; }

@@ -16,6 +16,49 @@ codes <- fil |> filter(concept == "coicop18") |> mutate(level=level(code))|> mut
 
 write.csv(codes, file = "src/assets/maps/coicop18.csv", row.names = FALSE)
 
+#' Write the composition of the HICP special aggregates
+#'
+#' Turns the definitions returned by `special.agg()` into a long table with one
+#' row per special aggregate and COICOP code it is made of. Component codes that
+#' are missing from `coicop` have no series in the dashboard and are dropped.
+#' Special aggregates without a published composition (administered prices)
+#' are reported and left out.
+#'
+#' @param coicop Data frame of the COICOP codes with columns `code`, `name` and
+#'   `level`, as written to `coicop18.csv`.
+#' @param path Path of the CSV file to write.
+#' @return The table that was written, invisibly.
+write_special_aggregates <- function(coicop, path) {
+  definitions <- special.agg()
+
+  undefined <- setdiff(coicop$code[coicop$level == 0], names(definitions))
+  if (any(!is.special.agg(undefined))) {
+    stop("Not a special aggregate: ", paste(undefined, collapse = ", "))
+  }
+  if (length(undefined) > 0) {
+    message("Special aggregates without a published composition: ",
+            paste(undefined, collapse = ", "))
+  }
+
+  special_aggregates <- definitions |>
+    tibble::enframe(name = "aggregate", value = "code") |>
+    unnest(code) |>
+    distinct() |>
+    left_join(coicop |> select(code, name), by = "code")
+
+  unknown <- setdiff(special_aggregates$code, coicop$code)
+  if (length(unknown) > 0) {
+    message("Dropping special aggregate components without a COICOP entry: ",
+            paste(unknown, collapse = ", "))
+    special_aggregates <- special_aggregates |> filter(code %in% coicop$code)
+  }
+
+  write.csv(special_aggregates, file = path, row.names = FALSE)
+  invisible(special_aggregates)
+}
+
+write_special_aggregates(codes, "src/assets/maps/special_aggregates.csv")
+
 
 dtd <- datasets()
 dtf <- datafilters(id="prc_hicp_iw")

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ea-inflation-app-v6';
+const CACHE_NAME = 'ea-inflation-app-v8';
 
 // The "App Shell" — files to pre-cache for offline fallback
 const PRECACHE_ASSETS = [
@@ -6,27 +6,39 @@ const PRECACHE_ASSETS = [
     './index.html',
     './ppi.html',
     './weights.html',
+    './contributions.html',
     './ppi_domestic.html',
     './ppi_nondomestic.html',
     './import_prices.html',
+    './import_prices_euro.html',
+    './import_prices_noneuro.html',
     './styles.css',
     './common.js',
     './index.js',
     './ppi.js',
     './weights.js',
+    './contributions.js',
+    './contributions_model.js',
     './ppi_domestic.js',
     './ppi_nondomestic.js',
     './import_prices.js',
+    './import_prices_euro.js',
+    './import_prices_noneuro.js',
     './manifest.json',
     './assets/maps/geo.csv',
     './assets/maps/coicop18.csv',
+    './assets/maps/special_aggregates.csv',
     './assets/maps/unit.csv',
     './assets/maps/nace_r2.csv',
     './assets/maps/geo_ppi.csv',
     './assets/maps/unit_ppi.csv',
     './assets/maps/cpa21.csv',
     './assets/maps/geo_import_prices.csv',
-    './assets/maps/unit_import_prices.csv'
+    './assets/maps/unit_import_prices.csv',
+    './assets/maps/cpa21_euro.csv',
+    './assets/maps/geo_import_prices_euro.csv',
+    './assets/maps/cpa21_noneuro.csv',
+    './assets/maps/geo_import_prices_noneuro.csv'
 ];
 
 // 1. Install Event: Pre-cache the App Shell for offline fallback

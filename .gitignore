@@ -167,6 +167,8 @@ src/assets/data/ppi_data.parquet
 src/assets/data/ppi_domestic_data.parquet
 src/assets/data/ppi_nondomestic_data.parquet
 src/assets/data/import_prices_data.parquet
+src/assets/data/import_prices_euro_data.parquet
+src/assets/data/import_prices_noneuro_data.parquet
 !uv.lock
 .vscode/settings.json
 src/.vscode/settings.json
@@ -175,3 +177,6 @@ src/.vscode/settings.json
 src/assets/data/hicp_weights.parquet
 src/assets/weights_last_update.txt
 src/assets/import_prices_last_update.txt
+src/assets/import_prices_euro_last_update.txt
+src/assets/import_prices_noneuro_last_update.txt
+src/assets/data/hicp_data_by_geo.parquet

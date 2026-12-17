@@ -85,7 +85,7 @@ export function exportToExcel(data, filename) {
     XLSX.writeFile(workbook, filename);
 }
 
-export function initSelect(selector, data, mapKey, isMultiple, maps) {
+export function initSelect(selector, data, mapKey, isMultiple, maps, extraConfig = {}) {
     const options = data.map(row => {
         maps[mapKey][row.code] = row.name;
         return { value: row.code, text: `${row.code} - ${row.name}` };
@@ -97,7 +97,8 @@ export function initSelect(selector, data, mapKey, isMultiple, maps) {
         valueField: 'value',
         labelField: 'text',
         searchField: ['value', 'text'],
-        plugins: isMultiple ? ['remove_button'] : []
+        plugins: isMultiple ? ['remove_button'] : [],
+        ...extraConfig
     });
 }
 
