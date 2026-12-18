@@ -1,13 +1,12 @@
 import {
     registerServiceWorker, initDuckDB, fetchCSV, initSelect,
     parseDateBoundary, initThemeToggle, initNavDropdown,
-    setActiveNavLink, exportToExcel, CHART_COLORS
+    setActiveNavLink, exportToExcel, CHART_COLORS, dataFileUrl, queryDataFile
 } from './common.js';
 import {
     buildHierarchy, candidates, blockedBy, hasOverlap, directChildren, computeContributions,
     reconcile, weightShare
 } from './contributions_model.js';
-import * as duckdb from 'https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.28.0/+esm';
 
 // Contributions need index levels back to the December before the previous
 // year, so the downloaded series support them from this month on.
@@ -58,6 +57,7 @@ let currentData = [];      // rows shown in the table and written to Excel
 let currentResult = null;  // everything needed to redraw the chart
 let hierarchy = null;
 let weighted = new Set();  // codes with a published weight for the selected geography
+let weightsLoaded = false; // the weights of the selected geography were read
 let subOptions = [];       // options currently listed in the sub-component select
 const maps = { geo: {}, coicop: {}, metric: {} };
 
@@ -79,7 +79,6 @@ const label = (code) => `${code} - ${hierarchy.names.get(code)}`;
 const known = (value) => (Number.isFinite(value) ? value : null);
 // two decimals, without a signed zero for negligible values
 const fixed = (value) => (Math.round(value * 100) / 100 + 0).toFixed(2);
-const dataUrl = (name) => new URL(`./assets/data/${name}`, window.location.href).href;
 
 async function init() {
     try {
@@ -96,13 +95,11 @@ async function init() {
         UI._db = db;
         UI._conn = conn;
 
-        if (!(await fetch(dataUrl('hicp_data_by_geo.parquet'), { method: 'HEAD' })).ok) {
+        // The data files get a new address at every page load and are registered
+        // again before every query (see common.js)
+        if (!(await fetch(dataFileUrl('hicp_data_by_geo.parquet'), { method: 'HEAD' })).ok) {
             throw new Error("hicp_data_by_geo.parquet is missing. Run hicp_download.py to generate it.");
         }
-        await Promise.all([
-            UI._db.registerFileURL('hicp_data_by_geo.parquet', dataUrl('hicp_data_by_geo.parquet'), duckdb.DuckDBDataProtocol.HTTP, false),
-            UI._db.registerFileURL('hicp_weights.parquet', dataUrl('hicp_weights.parquet'), duckdb.DuckDBDataProtocol.HTTP, false)
-        ]);
 
         Promise.all(['last_update.txt', 'weights_last_update.txt'].map(name =>
             fetch(`./assets/${name}`, { cache: 'no-store' })
@@ -151,13 +148,14 @@ async function onGeoChange() {
         // Sub-components need a published weight, and the codes that carry one
         // differ from country to country (the finest items, for instance, are
         // not published for the aggregates)
-        const rows = await runQuery(`
+        const rows = await runQuery('hicp_weights.parquet', `
             SELECT coicop18, max(CAST(value AS DOUBLE)) AS value
             FROM read_parquet('hicp_weights.parquet')
             WHERE geo = '${geo}'
             GROUP BY coicop18
         `);
         weighted = new Set(rows.filter(row => row.value > 0).map(row => row.coicop18));
+        weightsLoaded = true;
         // keep only the sub-components that exist in this geography
         UI.subs.setValue(UI.subs.getValue().filter(code => weighted.has(code)), true);
         updateBlocked();
@@ -165,7 +163,10 @@ async function onGeoChange() {
         UI.status.innerText = "Engine Ready.";
     } catch (err) {
         console.error(err);
-        UI.status.innerText = "Error: " + err.message;
+        weighted = new Set();
+        weightsLoaded = false;
+        updateBlocked();
+        UI.status.innerText = "The weights file could not be read (" + err.message + "). Reload the page to try again.";
     }
 }
 
@@ -195,6 +196,7 @@ function updateBlocked() {
     subOptions.forEach(option => {
         const note = selected.has(option.value) ? ''
             : blocked.has(option.value) ? 'covered by a selected sub-component'
+            : !weightsLoaded ? 'the weights file could not be read'
             : !weighted.has(option.value) ? 'no published weight for this geography'
             : '';
         if (option.note !== note) {
@@ -213,8 +215,8 @@ function renderOption(option, escape) {
     return `<div class="${option.disabled ? 'option-disabled' : ''}">${escape(option.text)}${note}</div>`;
 }
 
-async function runQuery(sql) {
-    const result = await UI._conn.query(sql);
+async function runQuery(file, sql) {
+    const result = await queryDataFile({ db: UI._db, conn: UI._conn }, file, sql);
     return result.toArray().map(row => row.toJSON());
 }
 
@@ -265,7 +267,7 @@ UI.btnQuery.addEventListener('click', async () => {
 
         const [indexRows, rateRows, weightRows] = await Promise.all([
             // indices reach back to the December before the previous year
-            runQuery(`
+            runQuery('hicp_data_by_geo.parquet', `
                 SELECT coicop18, TIME_PERIOD AS date, CAST(value AS DOUBLE) AS value
                 FROM read_parquet('hicp_data_by_geo.parquet')
                 WHERE geo = '${geo}' AND unit = 'I25' AND coicop18 IN (${inList})
@@ -273,13 +275,13 @@ UI.btnQuery.addEventListener('click', async () => {
             `),
             // the published rate of the aggregate draws the outline; the
             // contributions of the sub-components come from the index levels
-            runQuery(`
+            runQuery('hicp_data_by_geo.parquet', `
                 SELECT coicop18, TIME_PERIOD AS date, CAST(value AS DOUBLE) AS value
                 FROM read_parquet('hicp_data_by_geo.parquet')
                 WHERE geo = '${geo}' AND unit = '${metric}' AND coicop18 = '${top}'
                   AND TIME_PERIOD >= '${start}' ${bounds}
             `),
-            runQuery(`
+            runQuery('hicp_weights.parquet', `
                 SELECT coicop18, CAST(TIME_PERIOD AS INTEGER) AS year, CAST(value AS DOUBLE) AS value
                 FROM read_parquet('hicp_weights.parquet')
                 WHERE geo = '${geo}' AND coicop18 IN (${inChildren})

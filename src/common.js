@@ -43,6 +43,44 @@ export async function initDuckDB() {
     return { db, conn };
 }
 
+// ===========================
+// DATA FILE ADDRESSES
+// ===========================
+// The engine reads the data files with byte-range requests, and the browser
+// cache answers them with what it stored on earlier visits. That copy can be
+// wrong while the file on the server is fine, and it stays wrong for as long
+// as the cache counts it valid: a reload does not fetch it again (only
+// emptying the cache does). So every page load gives the data files an
+// address of their own. Nothing stored by an earlier visit can be reused,
+// while the blocks read here remain available to the queries of this page.
+const loadToken = Date.now();
+
+// The address of a file in assets/data for this page load
+export function dataFileUrl(file, fresh = false) {
+    const url = new URL(`./assets/data/${file}`, window.location.href);
+    url.searchParams.set('t', fresh ? `${loadToken}.${Date.now()}` : String(loadToken));
+    return url.href;
+}
+
+// Registers a data file under the address of this page load and runs a query
+// on it. When the engine cannot make sense of the bytes it read, the file is
+// registered again under a never-used address and the query runs once more,
+// so that the bytes come from the server. A file that cannot be opened at all
+// would fail again, and the engine stops answering after a few failed opens,
+// so that error is passed on as it is
+export async function queryDataFile({ db, conn }, file, sql) {
+    const register = url => db.registerFileURL(file, url, duckdb.DuckDBDataProtocol.HTTP, false);
+    await register(dataFileUrl(file));
+    try {
+        return await conn.query(sql);
+    } catch (error) {
+        if (/Opening file '.+' failed/.test(error.message)) throw error;
+        console.warn(`Reading ${file} failed, retrying with a fresh copy`, error);
+        await register(dataFileUrl(file, true));
+        return await conn.query(sql);
+    }
+}
+
 export async function fetchCSV(path) {
     const res = await fetch(path);
     if (!res.ok) throw new Error(`Failed to load ${path}`);

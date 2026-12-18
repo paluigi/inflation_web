@@ -142,6 +142,12 @@ Rscript metadata_download.R
 
 ## Change Log
 
+### 2026-12-18 — Data files read anew at every page load
+
+- The browser cache used to answer DuckDB's byte-range requests with blocks it had stored on earlier visits, and a wrong block stayed in use for as long as the cache counted it valid. The contributions and weights pages then failed with `TProtocolException: Invalid data` and every sub-component was greyed out, in regular browser windows only, until the cache was emptied.
+- Every page load now gives the data files an address of their own (`…parquet?t=<time of the load>`), so nothing stored by an earlier visit is reused, while the blocks read by a page remain available to its queries. Should a read still fail, the query runs once more under a never-used address; the contributions page then says that the weights file could not be read instead of greying out the list.
+- `sw.js` moves the cache name to `ea-inflation-app-v9` and recognises data files by their path, whatever address suffix they carry.
+
 ### 2026-12-15 — Import prices: euro area and non-euro area pages
 
 - `import_prices_download.py` now downloads the three import price indicators of `STS_INPI_M`: total (`indic_bt PRC_IMP`), imports from the euro area (`PRC_IMP_EU`) and imports from the non-euro area (`PRC_IMP_NEU`), each into its own Parquet file and last-update stamp.
