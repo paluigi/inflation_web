@@ -180,3 +180,5 @@ src/assets/import_prices_last_update.txt
 src/assets/import_prices_euro_last_update.txt
 src/assets/import_prices_noneuro_last_update.txt
 src/assets/data/hicp_data_by_geo.parquet
+src/assets/data/hicp_sa_data.parquet
+src/assets/hicp_sa_last_update.txt

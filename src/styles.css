@@ -49,6 +49,7 @@ nav {
     transition: background-color 0.2s, color 0.2s;
 }
 .nav-dropdown-toggle:hover { background-color: rgba(255,255,255,0.1); color: white; }
+.nav-dropdown-toggle.active { color: white; font-weight: bold; }
 .nav-dropdown-menu {
     display: none; position: absolute; top: 100%; right: 0; min-width: 200px;
     background-color: var(--nav-bg); border-radius: 4px; padding: 6px 0;
@@ -79,7 +80,8 @@ aside {
 .control-group { display: flex; flex-direction: column; gap: 5px; }
 .control-group label { font-size: 0.9rem; font-weight: bold; }
 .date-inputs { display: flex; gap: 10px; }
-.date-inputs input { flex: 1; padding: 8px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--card-bg); color: var(--text-color); }
+/* min-width: 0 lets the two inputs share the row: an input cannot otherwise shrink below its intrinsic width, and the row grew wider than the panel */
+.date-inputs input { flex: 1; min-width: 0; padding: 8px; border: 1px solid var(--border-color); border-radius: 4px; background: var(--card-bg); color: var(--text-color); }
 
 button.action-btn { padding: 12px; border-radius: 4px; border: none; font-weight: bold; cursor: pointer; color: white; background-color: var(--btn-primary); }
 button.action-btn:hover { background-color: var(--btn-hover); }
@@ -88,7 +90,8 @@ button.action-btn:disabled { background-color: var(--text-muted); cursor: not-al
 
 main { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
 .card { background: var(--card-bg); padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border: 1px solid var(--border-color); }
-.chart-container { height: 450px; position: relative; }
+/* The chart gives way to the table only down to this height: it is the one block without an intrinsic height, so without the minimum it absorbed all the shrinking on small screens */
+.chart-container { height: 450px; min-height: 300px; position: relative; }
 
 table { width: 100%; border-collapse: collapse; margin-top: 10px; }
 th, td { border: 1px solid var(--border-color); padding: 10px; text-align: left; }

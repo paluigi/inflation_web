@@ -1,6 +1,10 @@
 import * as duckdb from 'https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.28.0/+esm';
 
-export const CHART_COLORS = ['#3498db', '#e74c3c', '#2ecc71', '#f1c40f', '#9b59b6', '#e67e22', '#1abc9c', '#34495e'];
+// The first eight colours are the original palette; the rest tell apart up to fifteen series.
+export const CHART_COLORS = [
+    '#3498db', '#e74c3c', '#2ecc71', '#f1c40f', '#9b59b6', '#e67e22', '#1abc9c', '#34495e',
+    '#fd79a8', '#8d6e63', '#00acc1', '#c62828', '#33691e', '#4527a0', '#9e9e9e'
+];
 export const DATA_CACHE_NAME = 'ea-inflation-data-v1';
 
 export function registerServiceWorker() {
@@ -423,5 +427,10 @@ export function initNavDropdown() {
 
 export function setActiveNavLink(pageId) {
     const link = document.querySelector(`.nav-links a[data-page="${pageId}"]`);
-    if (link) link.classList.add('active');
+    if (!link) return;
+    link.classList.add('active');
+    // A link inside a dropdown is only visible with the menu open: the toggle
+    // of that dropdown shows which section the page belongs to.
+    const toggle = link.closest('.nav-dropdown')?.querySelector('.nav-dropdown-toggle');
+    if (toggle) toggle.classList.add('active');
 }
