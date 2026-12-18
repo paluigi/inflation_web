@@ -1,4 +1,5 @@
-const CACHE_NAME = 'ea-inflation-app-v8';
+const CACHE_NAME = 'ea-inflation-app-v9';
+const DATA_CACHE_NAME = 'ea-inflation-data-v1';
 
 // The "App Shell" — files to pre-cache for offline fallback
 const PRECACHE_ASSETS = [
@@ -59,7 +60,7 @@ self.addEventListener('activate', event => {
         caches.keys().then(cacheNames => {
             return Promise.all(
                 cacheNames.map(cache => {
-                    if (cache !== CACHE_NAME) {
+                    if (cache !== CACHE_NAME && cache !== DATA_CACHE_NAME) {
                         console.log('[Service Worker] Deleting old cache:', cache);
                         return caches.delete(cache);
                     }
@@ -75,7 +76,7 @@ self.addEventListener('fetch', event => {
     // CRITICAL: DuckDB uses HTTP Range requests to read chunks of the Parquet file.
     // Service Workers do not support 206 Partial Content responses well.
     // We MUST bypass the Service Worker completely for Range requests!
-    if (event.request.headers.has('range') || event.request.url.endsWith('.parquet')) {
+    if (event.request.headers.has('range') || new URL(event.request.url).pathname.endsWith('.parquet')) {
         return; // Let the browser handle this natively
     }
 

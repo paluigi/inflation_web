@@ -1,9 +1,8 @@
 import {
     registerServiceWorker, initDuckDB, fetchCSV, initSelect,
     parseDateBoundary, renderOutput, initThemeToggle, initTabs, initNavDropdown,
-    setActiveNavLink, CHART_COLORS, exportToExcel
+    setActiveNavLink, CHART_COLORS, exportToExcel, queryDataFile
 } from './common.js';
-import * as duckdb from 'https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.28.0/+esm';
 
 const myChartRef = { value: null };
 let currentData = [];
@@ -112,9 +111,6 @@ UI.btnQuery.addEventListener('click', async () => {
         // with "Catalog Error" when the query is re-run on the same connection.
         const pivotList = [...pivotValues].sort().map(v => `'${v}'`).join(',');
 
-        const parquetUrl = new URL('./assets/data/hicp_weights.parquet', window.location.href).href;
-        await UI._db.registerFileURL('hicp_weights.parquet', parquetUrl, duckdb.DuckDBDataProtocol.HTTP, false);
-
         const query = `
             PIVOT (
                 SELECT TIME_PERIOD as date, ${groupDimension}, CAST(value AS FLOAT) as value
@@ -126,7 +122,7 @@ UI.btnQuery.addEventListener('click', async () => {
             ORDER BY date ASC
         `;
 
-        const result = await UI._conn.query(query);
+        const result = await queryDataFile(UI._db, UI._conn, 'hicp_weights.parquet', query);
         const rawData = result.toArray().map(r => r.toJSON());
 
         const mapToUse = groupDimension === 'geo' ? maps.geo : maps.coicop;

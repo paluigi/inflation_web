@@ -1,13 +1,12 @@
 import {
     registerServiceWorker, initDuckDB, fetchCSV, initSelect,
     parseDateBoundary, initThemeToggle, initNavDropdown,
-    setActiveNavLink, exportToExcel, CHART_COLORS
+    setActiveNavLink, exportToExcel, CHART_COLORS, ensureDataFile, queryDataFile
 } from './common.js';
 import {
     buildHierarchy, candidates, blockedBy, hasOverlap, directChildren, computeContributions,
     reconcile, weightShare
 } from './contributions_model.js';
-import * as duckdb from 'https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.28.0/+esm';
 
 // Contributions need index levels back to the December before the previous
 // year, so the downloaded series support them from this month on.
@@ -79,7 +78,6 @@ const label = (code) => `${code} - ${hierarchy.names.get(code)}`;
 const known = (value) => (Number.isFinite(value) ? value : null);
 // two decimals, without a signed zero for negligible values
 const fixed = (value) => (Math.round(value * 100) / 100 + 0).toFixed(2);
-const dataUrl = (name) => new URL(`./assets/data/${name}`, window.location.href).href;
 
 async function init() {
     try {
@@ -96,12 +94,10 @@ async function init() {
         UI._db = db;
         UI._conn = conn;
 
-        if (!(await fetch(dataUrl('hicp_data_by_geo.parquet'), { method: 'HEAD' })).ok) {
-            throw new Error("hicp_data_by_geo.parquet is missing. Run hicp_download.py to generate it.");
-        }
+        UI.status.innerText = "Loading data files...";
         await Promise.all([
-            UI._db.registerFileURL('hicp_data_by_geo.parquet', dataUrl('hicp_data_by_geo.parquet'), duckdb.DuckDBDataProtocol.HTTP, false),
-            UI._db.registerFileURL('hicp_weights.parquet', dataUrl('hicp_weights.parquet'), duckdb.DuckDBDataProtocol.HTTP, false)
+            ensureDataFile(UI._db, 'hicp_data_by_geo.parquet'),
+            ensureDataFile(UI._db, 'hicp_weights.parquet')
         ]);
 
         Promise.all(['last_update.txt', 'weights_last_update.txt'].map(name =>
@@ -156,7 +152,7 @@ async function onGeoChange() {
             FROM read_parquet('hicp_weights.parquet')
             WHERE geo = '${geo}'
             GROUP BY coicop18
-        `);
+        `, 'hicp_weights.parquet');
         weighted = new Set(rows.filter(row => row.value > 0).map(row => row.coicop18));
         // keep only the sub-components that exist in this geography
         UI.subs.setValue(UI.subs.getValue().filter(code => weighted.has(code)), true);
@@ -166,6 +162,7 @@ async function onGeoChange() {
     } catch (err) {
         console.error(err);
         UI.status.innerText = "Error: " + err.message;
+        UI.selectionHint.innerText = "Could not load weights for this geography.";
     }
 }
 
@@ -213,8 +210,10 @@ function renderOption(option, escape) {
     return `<div class="${option.disabled ? 'option-disabled' : ''}">${escape(option.text)}${note}</div>`;
 }
 
-async function runQuery(sql) {
-    const result = await UI._conn.query(sql);
+async function runQuery(sql, file = null) {
+    const result = file
+        ? await queryDataFile(UI._db, UI._conn, file, sql)
+        : await UI._conn.query(sql);
     return result.toArray().map(row => row.toJSON());
 }
 
