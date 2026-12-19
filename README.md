@@ -10,6 +10,7 @@ A web-based dashboard for exploring Euro Area inflation data from Eurostat and t
 - **HICP Contributions**: Contributions of sub-components to an aggregate's year-on-year or month-on-month rate
 - **PPI**: Producer Price Index — total, domestic market and non-domestic market
 - **Import Prices**: Import price index — total, euro area and non-euro area imports, classified by CPA Rev. 2.1
+- **ECB Commodities**: Commodity prices of the euro area compiled by the ECB — non-energy commodities and farm-gate and wholesale prices — with month-on-month and year-on-year rates
 
 Data is fetched from the SDMX APIs of Eurostat and of the ECB and stored as Parquet files for efficient in-browser querying.
 
@@ -92,14 +93,27 @@ python hicp_sa_download.py
 ```
 
 - Downloads the fifteen working-day and seasonally adjusted HICP indices that the ECB compiles for the euro area, from the public ECB Data Portal (dataflow `HICP`, data structure `ECB_ICP3`, index 2025 = 100; `ADJUSTMENT` `Y`, `DATA_PROVIDER` `4F0`). No credentials are needed; the adjusted series of the single countries are not public and are not downloaded
-- Output: `src/assets/data/hicp_sa_data.parquet`, one row per series, metric and month. The metric `INX` is the index level as delivered; the other metrics are computed from each index, as in `Produce_Indicators.m`: annualised rates of change over 1, 3, 6 and 12 months (`ANN_1M` to `ANN_12M`), the annualised change of the trailing 3- and 6-month average (`MOM_3M`, `MOM_6M`) and 12-month kernel rates (`KERN_A0` to `KERN_A4`, with `KERN_A0` equal to the 12-month rate)
+- Output: `src/assets/data/hicp_sa_data.parquet`, one row per series, metric and month, with four columns (series, metric, month, value). The metric `INX` is the index level as delivered; the other metrics are computed from each index, as in `Produce_Indicators.m`: annualised rates of change over 1, 3, 6 and 12 months (`ANN_1M` to `ANN_12M`), the annualised change of the trailing 3- and 6-month average (`MOM_3M`, `MOM_6M`) and 12-month kernel rates (`KERN_A0` to `KERN_A4`, with `KERN_A0` equal to the 12-month rate)
 - Last update: `src/assets/hicp_sa_last_update.txt`
 - Also writes the two dictionaries of the page: `src/assets/maps/hicp_sa_item.csv` (the series) and `src/assets/maps/hicp_sa_indicator.csv` (the metrics)
 - The run lists the period covered by each series; a series the ECB does not return is reported and the rest is saved
 
+#### 6. ECB Commodities: commodity prices of the euro area (Python)
+
+```bash
+python ecb_commodities_download.py
+```
+
+- Downloads the eleven commodity price series that the ECB compiles for the euro area 21 (`REF_AREA` `I10`), from the public ECB Data Portal, without credentials. They come from two dataflows of the business cycle statistics (data structure `ECB_BCS1`): `NEC`, the non-energy commodity price index in euro (total, food and non-food, each import-weighted or use-weighted), and `AGR`, the farm-gate and wholesale market prices in euro (total, meat, cereals, oils, dairy), which the ECB labels as experimental data. The euro area 20 versions are not downloaded
+- The ECB publishes only the index, so the rates are computed from it: the month-on-month rate (`MOM`) and the year-on-year rate (`YOY`). The metric `INX` is the index as delivered
+- Output: `src/assets/data/ecb_commodities_data.parquet`, one row per series, metric and month, with four columns (series, metric, month, value)
+- Last update: `src/assets/ecb_commodities_last_update.txt`
+- Also writes the two dictionaries of the page: `src/assets/maps/ecb_commodities_series.csv` (the series, with the short names of the dashboard) and `ecb_commodities_metric.csv` (the metrics)
+- The run lists the period covered by each series; a series the ECB does not return is reported and the rest is saved
+
 ### Download Map Files (R)
 
-#### 6. NACE & PPI Maps (R)
+#### 7. NACE & PPI Maps (R)
 
 ```bash
 Rscript nace_map_download.R
@@ -108,7 +122,7 @@ Rscript nace_map_download.R
 - Downloads NACE Rev.2 classification for PPI
 - Outputs: `src/assets/maps/nace_r2.csv`, `geo_ppi.csv`, `unit_ppi.csv`
 
-#### 7. CPA & Import Prices Maps (R)
+#### 8. CPA & Import Prices Maps (R)
 
 ```bash
 Rscript import_prices_map_download.R
@@ -118,7 +132,7 @@ Rscript import_prices_map_download.R
 - Outputs: `src/assets/maps/cpa21.csv`, `geo_import_prices.csv`, `unit_import_prices.csv` for the total, and the same CPA and geography dictionaries with the suffixes `_euro` and `_noneuro` for the other two indicators
 - The dataflow declares several hundred CPA activities, but not all of them publish observations, and each indicator covers a different set of geographies and activities: the script keeps the codes that have data for each indicator, so the dropdowns and the download script stay limited to real series
 
-#### 8. HICP Maps (R)
+#### 9. HICP Maps (R)
 
 ```bash
 Rscript metadata_download.R
@@ -142,6 +156,7 @@ Rscript metadata_download.R
 | `import_prices_euro_data.parquet` | Import Price Index data — imports from the euro area (CPA 2.1) |
 | `import_prices_noneuro_data.parquet` | Import Price Index data — imports from the non-euro area (CPA 2.1) |
 | `hicp_sa_data.parquet` | Seasonally adjusted HICP of the euro area (ECB): index levels and computed rates, one row per series, metric and month |
+| `ecb_commodities_data.parquet` | Commodity prices of the euro area (ECB): non-energy commodities and farm-gate and wholesale prices, index levels and computed month-on-month and year-on-year rates, one row per series, metric and month |
 
 ## Map Files
 
@@ -154,8 +169,17 @@ Rscript metadata_download.R
 | `geo.csv` / `geo_ppi.csv` / `geo_import_prices*.csv` | Geography codes (one import prices dictionary per indicator) |
 | `unit.csv` / `unit_ppi.csv` / `unit_import_prices.csv` | Unit of measurement codes |
 | `hicp_sa_item.csv` / `hicp_sa_indicator.csv` | Seasonally adjusted HICP series of the euro area, and the metrics computed from them (written by `hicp_sa_download.py`) |
+| `ecb_commodities_series.csv` / `ecb_commodities_metric.csv` | Commodity price series of the euro area, and the metrics computed from them (written by `ecb_commodities_download.py`) |
 
 ## Change Log
+
+### 2026-12-19 — ECB Commodities page
+
+- New dashboard page `ecb_commodities.html` (ECB Commodities): the commodity prices that the ECB compiles for the euro area 21. Pick one or more of the eleven series and a metric (the index, the month-on-month rate or the year-on-year rate) and get the chart, the table and the Excel export. Like HICP SA, the page has a single filter mask, as there is no geography to choose.
+- New `ecb_commodities_download.py`. It downloads the eleven series from the public ECB Data Portal, without credentials: six from `NEC` (the non-energy commodity price index in euro: total, food and non-food, each import-weighted or use-weighted) and five from `AGR` (farm-gate and wholesale market prices in euro: total, meat, cereals, oils and dairy), which the ECB labels as experimental data. The series appear under short names, as the titles of the ECB repeat the currency and the area.
+- The ECB publishes only the index for these series, so the month-on-month and year-on-year rates are computed from it.
+- New "Commodities ▾" dropdown in the navigation, for this page and the commodity pages to come.
+- The Parquet files of `ecb_commodities_download.py` and of `hicp_sa_download.py` hold only what the pages read: the series, the metric, the month and the value. The key dimensions of the ECB that are the same in every row (area, adjustment, data provider and so on) are no longer stored.
 
 ### 2026-12-18 — HICP SA page
 

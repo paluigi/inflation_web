@@ -182,3 +182,5 @@ src/assets/import_prices_noneuro_last_update.txt
 src/assets/data/hicp_data_by_geo.parquet
 src/assets/data/hicp_sa_data.parquet
 src/assets/hicp_sa_last_update.txt
+src/assets/data/ecb_commodities_data.parquet
+src/assets/ecb_commodities_last_update.txt

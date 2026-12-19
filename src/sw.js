@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ea-inflation-app-v10';
+const CACHE_NAME = 'ea-inflation-app-v11';
 const DATA_CACHE_NAME = 'ea-inflation-data-v1';
 
 // The "App Shell" — files to pre-cache for offline fallback
@@ -9,6 +9,7 @@ const PRECACHE_ASSETS = [
     './weights.html',
     './contributions.html',
     './hicp_sa.html',
+    './ecb_commodities.html',
     './ppi_domestic.html',
     './ppi_nondomestic.html',
     './import_prices.html',
@@ -22,6 +23,7 @@ const PRECACHE_ASSETS = [
     './contributions.js',
     './contributions_model.js',
     './hicp_sa.js',
+    './ecb_commodities.js',
     './ppi_domestic.js',
     './ppi_nondomestic.js',
     './import_prices.js',
@@ -34,6 +36,8 @@ const PRECACHE_ASSETS = [
     './assets/maps/unit.csv',
     './assets/maps/hicp_sa_item.csv',
     './assets/maps/hicp_sa_indicator.csv',
+    './assets/maps/ecb_commodities_series.csv',
+    './assets/maps/ecb_commodities_metric.csv',
     './assets/maps/nace_r2.csv',
     './assets/maps/geo_ppi.csv',
     './assets/maps/unit_ppi.csv',

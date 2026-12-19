@@ -7,9 +7,11 @@ to the official HICP published by Eurostat, the working-day and seasonally
 adjusted indices compiled by the ECB (ADJUSTMENT Y, DATA_PROVIDER 4F0). Fifteen
 of them are published for the euro area, from the total to its aggregates.
 
-One Parquet file is written, with one row per series, metric and month. The
-metric INX is the index level as delivered; the others are computed from each
-index (a port of Produce_Indicators.m):
+One Parquet file is written, with one row per series, metric and month: four
+columns, the series, the metric, the month and the value (the other dimensions
+of the key are the same in every row and are not stored). The metric INX is the
+index level as delivered; the others are computed from each index (a port of
+Produce_Indicators.m):
   - ANN_1M, ANN_3M, ANN_6M, ANN_12M: annualised rate of change of the index over
     1, 3 and 6 months, and its 12-month rate
   - MOM_3M, MOM_6M: annualised rate of change of the trailing 3- and 6-month
@@ -140,14 +142,9 @@ def find_dimensions(dsd):
 
 
 def series_key(dims):
-    """Columns that identify a series, in the order they are stored."""
-    return [
-        dims["area"],
-        dims["adjustment"],
-        dims["item"],
-        dims["provider"],
-        dims["suffix"],
-    ]
+    """Column that identifies a series. The area, the adjustment, the data
+    provider and the suffix are the same in every row and are not stored."""
+    return [dims["item"]]
 
 
 # ===========================
@@ -252,6 +249,7 @@ def compute_indicators(levels, dims):
     frames = []
 
     for keys, group in levels.groupby(key, sort=True):
+        keys = keys if isinstance(keys, tuple) else (keys,)
         # One value per month on a complete calendar, so that a month without a
         # value breaks the rates, as it does in the Matlab timetables.
         period = pd.PeriodIndex(group[TIME_DIMENSION], freq="M")
@@ -312,9 +310,7 @@ def print_headline(data, dims):
     """Last three months of the total, and of its rates."""
     headline = data[data[dims["item"]] == "000000"]
     index = headline[headline["indicator"] == "INX"]
-    table = index.pivot(
-        index=TIME_DIMENSION, columns=dims["area"], values="value"
-    ).tail(3)
+    table = index.set_index(TIME_DIMENSION)["value"].tail(3)
     print("\n=== Total (000000): index, last 3 months ===")
     print(table.to_string(float_format=lambda value: f"{value:.2f}"))
 
@@ -366,8 +362,10 @@ def main():
     if df is None:
         raise RuntimeError("No data downloaded: check the dataflow and its key values.")
 
-    # The index levels are the metric INX of the same table as the indicators
-    levels = df.drop(columns=[dims["freq"]], errors="ignore")
+    # The index levels are the metric INX of the same table as the indicators.
+    # Only the series, the month and the value are kept: the other dimensions of
+    # the key are the same in every row.
+    levels = df[[dims["item"], TIME_DIMENSION, "value"]]
     levels = levels.drop_duplicates(keep="last")
     levels = levels.sort_values(key + [TIME_DIMENSION]).reset_index(drop=True)
     levels.insert(len(key), "indicator", "INX")
